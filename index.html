@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Recs — MVP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Your reading, smarter picks</h1>
+        <p>
+          Data from your Goodreads export (<code>goodreads_library_export.csv</code>). Filter by
+          shelf; <strong>Tailored for you</strong> ranks your <strong>to-read</strong> list by authors
+          you rated <strong>4–5★</strong> on finished reads, then by community average rating.
+        </p>
+      </header>
+
+      <section aria-labelledby="recs-heading">
+        <h2 id="recs-heading">From your to-read shelf</h2>
+        <p class="rec-intro" id="rec-summary"></p>
+        <div class="grid grid--recs" id="recommendations"></div>
+      </section>
+
+      <section aria-labelledby="ai-recs-heading">
+        <h2 id="ai-recs-heading">AI-tailored recommendations (Google Books)</h2>
+        <p class="rec-intro">
+          Builds a profile from your 4-5 star finished books, fetches candidates from Google
+          Books, then ranks them by author affinity, topic similarity, and Google rating signals.
+        </p>
+        <div class="toolbar ai-toolbar">
+          <label for="google-api-key">Google API key</label>
+          <input
+            id="google-api-key"
+            type="password"
+            placeholder="Optional, but recommended for higher quota"
+            autocomplete="off"
+          />
+          <button id="save-google-key" type="button">Save key</button>
+          <button id="run-ai-recs" type="button">Run AI recommendations</button>
+        </div>
+        <p class="ai-status" id="ai-status">Press "Run AI recommendations" to fetch live results.</p>
+        <div class="grid grid--recs" id="ai-recommendations"></div>
+      </section>
+
+      <section aria-labelledby="lib-heading">
+        <h2 id="lib-heading">Your library</h2>
+        <div class="toolbar">
+          <label for="category-filter">Shelf</label>
+          <select id="category-filter" aria-label="Filter by Goodreads shelf"></select>
+        </div>
+        <div class="grid grid--books" id="library"></div>
+      </section>
+
+      <footer>
+        Regenerate <code>data.js</code> from a new export using the script in
+        <code>scripts/build-data.ps1</code> (or re-run the PowerShell one-liner). Open
+        <code>index.html</code> or serve this folder.
+      </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
